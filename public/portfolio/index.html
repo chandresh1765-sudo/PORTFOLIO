@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chandresh Dubey — CSE Student & Frontend Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Chandresh Dubey, B.Tech Computer Science Engineering student building modern, responsive and interactive web applications with HTML, CSS, JavaScript, Python and Java."
+    />
+    <meta name="author" content="Chandresh Dubey" />
+    <meta name="theme-color" content="#05060a" />
+    <link rel="canonical" href="/portfolio/" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Chandresh Dubey — CSE Student & Frontend Developer" />
+    <meta
+      property="og:description"
+      content="B.Tech CSE student passionate about building modern, responsive and interactive web experiences."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles (order matters: tokens -> reset -> layout -> components -> animations) -->
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/animations.css" />
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Chandresh Dubey",
+        "jobTitle": "B.Tech Computer Science Engineering Student",
+        "email": "mailto:chandresh1765@gmail.com",
+        "knowsAbout": ["HTML", "CSS", "JavaScript", "Python", "Java", "Data Structures and Algorithms"],
+        "sameAs": ["https://www.linkedin.com/in/chandresh-dubey-b04555333"]
+      }
+    </script>
+  </head>
+
+  <body class="is-loading">
+    <a class="skip-link" href="#hero">Skip to content</a>
+
+    <!-- ============ Ambient background ============ -->
+    <div class="bg-layer" aria-hidden="true">
+      <span class="orb orb--1"></span>
+      <span class="orb orb--2"></span>
+      <span class="orb orb--3"></span>
+      <canvas id="particles"></canvas>
+    </div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <!-- ============ Preloader ============ -->
+    <div class="preloader" id="preloader" role="status" aria-live="polite">
+      <div class="preloader__inner">
+        <svg class="monogram" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="mono-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3b82f6" />
+              <stop offset="55%" stop-color="#8b5cf6" />
+              <stop offset="100%" stop-color="#22d3ee" />
+            </linearGradient>
+          </defs>
+          <!-- "C" -->
+          <path d="M46 22a28 28 0 1 0 0 56" />
+          <!-- "D" -->
+          <path d="M56 22h6a28 28 0 0 1 0 56h-6V22z" />
+        </svg>
+        <div class="loader-bar"><span id="loaderBar"></span></div>
+        <p class="loader-label">Loading portfolio</p>
+      </div>
+    </div>
+
+    <!-- ============ Scroll progress + Nav ============ -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a class="nav__logo" href="#hero">
+          <span class="dot" aria-hidden="true"></span>
+          Chandresh<span style="color: var(--dim)">.dev</span>
+        </a>
+
+        <ul class="nav__links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav__actions">
+          <a class="btn btn--sm btn--ghost" href="./assets/resume.pdf" download>Resume</a>
+          <a class="btn btn--sm btn--primary" href="#contact">Let's talk</a>
+          <button
+            class="nav__toggle"
+            id="navToggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile overlay menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a style="--i: 1" href="#about">About</a>
+      <a style="--i: 2" href="#skills">Skills</a>
+      <a style="--i: 3" href="#projects">Projects</a>
+      <a style="--i: 4" href="#education">Education</a>
+      <a style="--i: 5" href="#contact">Contact</a>
+    </div>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="hero">
+        <div class="container">
+          <div class="hero__grid">
+            <div>
+              <p class="eyebrow hero-in" style="--i: 0">B.Tech Computer Science Engineering</p>
+
+              <h1 class="hero__title">
+                <span class="line hero-in" style="--i: 1">Chandresh</span>
+                <span class="line hero-in gradient-text" style="--i: 2">Dubey</span>
+              </h1>
+
+              <p class="hero__lead hero-in" style="--i: 3">
+                I design and build modern, responsive, interactive web experiences — and I solve
+                problems through code, one commit at a time.
+              </p>
+
+              <div class="hero__cta hero-in" style="--i: 4">
+                <a class="btn btn--primary magnetic" href="#projects">
+                  View Projects
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+                <a
+                  class="btn magnetic"
+                  href="https://www.linkedin.com/in/chandresh-dubey-b04555333"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >LinkedIn</a
+                >
+                <!-- TODO: replace with your GitHub profile URL -->
+                <a class="btn magnetic" href="#" data-placeholder="github">GitHub</a>
+                <a class="btn magnetic" href="./assets/resume.pdf" download>
+                  Download Resume
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14" />
+                  </svg>
+                </a>
+              </div>
+
+              <ul class="hero__meta hero-in" style="--i: 5">
+                <li>India</li>
+                <li>Open to internships</li>
+                <li>Learning Full Stack</li>
+              </ul>
+            </div>
+
+            <div class="hero__visual hero-in" style="--i: 3">
+              <div class="avatar">
+                <span class="avatar__ring" aria-hidden="true"></span>
+                <span class="avatar__ring avatar__ring--outer" aria-hidden="true"></span>
+                <div class="avatar__core">
+                  <!-- Placeholder monogram — swap in your photo later -->
+                  <span class="avatar__initials">CD</span>
+                </div>
+                <span class="avatar__badge">Frontend · DSA · Java</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="scroll-hint__line"></span>
+          Scroll
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="about__grid">
+            <div class="section__head reveal" style="--i: 0; margin-bottom: 0">
+              <p class="eyebrow">About me</p>
+              <h2 class="section__title">Curious by default,<br />engineer by practice.</h2>
+              <div class="about__body" style="margin-top: 1.4rem">
+                <p style="color: var(--muted)">
+                  I'm Chandresh Dubey, a Computer Science Engineering student passionate about
+                  building modern, responsive, and interactive web applications.
+                </p>
+                <p>
+                  I enjoy solving problems through code and continuously improving my skills to
+                  become a professional Full Stack Developer. Right now I'm sharpening my Data
+                  Structures &amp; Algorithms in Java while shipping frontend projects to learn by
+                  building.
+                </p>
+              </div>
+            </div>
+
+            <ul class="stats">
+              <li class="card stat reveal" style="--i: 1">
+                <span class="stat__value">6+</span>
+                <span class="stat__label">Core technologies</span>
+              </li>
+              <li class="card stat reveal" style="--i: 2">
+                <span class="stat__value">DSA</span>
+                <span class="stat__label">Practised in Java</span>
+              </li>
+              <li class="card stat reveal" style="--i: 3">
+                <span class="stat__value">B.Tech</span>
+                <span class="stat__label">CSE undergraduate</span>
+              </li>
+              <li class="card stat reveal" style="--i: 4">
+                <span class="stat__value">Full Stack</span>
+                <span class="stat__label">Currently learning</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="eyebrow">Skills</p>
+            <h2 class="section__title">The toolkit</h2>
+            <p class="section__lead">
+              Languages and fundamentals I use to build interfaces and solve problems.
+            </p>
+          </div>
+
+          <ul class="skills-grid">
+            <li class="card skill reveal" style="--i: 0; --level: 90%">
+              <div class="skill__top">
+                <span class="skill__icon" aria-hidden="true">&lt;/&gt;</span>
+                <h3 class="skill__name">HTML5</h3>
+              </div>
+              <p class="skill__note">Semantic structure, accessibility, SEO-ready markup.</p>
+              <div class="skill__meter"><i></i></div>
+            </li>
+            <li class="card skill reveal" style="--i: 1; --level: 88%">
+              <div class="skill__top">
+                <span class="skill__icon" aria-hidden="true">CSS</span>
+                <h3 class="skill__name">CSS3</h3>
+              </div>
+              <p class="skill__note">Responsive layouts, Grid, Flexbox, animations.</p>
+              <div class="skill__meter"><i></i></div>
+            </li>
+            <li class="card skill reveal" style="--i: 2; --level: 82%">
+              <div class="skill__top">
+                <span class="skill__icon" aria-hidden="true">JS</span>
+                <h3 class="skill__name">JavaScript</h3>
+              </div>
+              <p class="skill__note">DOM, events, ES6+, interactive UI behaviour.</p>
+              <div class="skill__meter"><i></i></div>
+            </li>
+            <li class="card skill reveal" style="--i: 3; --level: 78%">
+              <div class="skill__top">
+                <span class="skill__icon" aria-hidden="true">Py</span>
+                <h3 class="skill__name">Python</h3>
+              </div>
+              <p class="skill__note">Scripting, automation, problem solving.</p>
+              <div class="skill__meter"><i></i></div>
+            </li>
+            <li class="card skill reveal" style="--i: 4; --level: 80%">
+              <div class="skill__top">
+                <span class="skill__icon" aria-hidden="true">Ja</span>
+                <h3 class="skill__name">Java</h3>
+              </div>
+              <p class="skill__note">OOP concepts and clean, structured programs.</p>
+              <div class="skill__meter"><i></i></div>
+            </li>
+            <li class="card skill reveal" style="--i: 5; --level: 75%">
+              <div class="skill__top">
+                <span class="skill__icon" aria-hidden="true">{ }</span>
+                <h3 class="skill__name">DSA in Java</h3>
+              </div>
+              <p class="skill__note">Arrays, strings, recursion, trees, complexity analysis.</p>
+              <div class="skill__meter"><i></i></div>
+            </li>
+            <li class="card skill skill--highlight reveal" style="--i: 6; --level: 45%">
+              <div class="skill__top">
+                <span class="skill__icon" aria-hidden="true">↗</span>
+                <h3 class="skill__name">Full Stack</h3>
+              </div>
+              <p class="skill__note">Currently learning — APIs, databases, deployment.</p>
+              <div class="skill__meter"><i></i></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="eyebrow">Selected work</p>
+            <h2 class="section__title">Projects</h2>
+            <p class="section__lead">
+              Placeholder projects for now — replace the titles, images and links with your own work.
+            </p>
+          </div>
+
+          <ul class="projects-grid">
+            <li class="card project tilt reveal" style="--i: 0">
+              <div class="project__media">
+                <img
+                  src="./assets/images/project-1.jpg"
+                  alt="Dashboard interface project preview"
+                  width="1024"
+                  height="640"
+                  loading="lazy"
+                />
+                <span class="project__tag">Web app</span>
+              </div>
+              <div class="project__body">
+                <h3 class="project__title">Project One — Dashboard UI</h3>
+                <p class="project__desc">
+                  A responsive analytics dashboard with reusable components, dark theme and smooth
+                  data transitions. Replace this description with your project details.
+                </p>
+                <ul class="chips">
+                  <li class="chip">HTML</li>
+                  <li class="chip">CSS</li>
+                  <li class="chip">JavaScript</li>
+                </ul>
+                <div class="project__actions">
+                  <a class="btn btn--sm" href="#" data-placeholder="github">GitHub</a>
+                  <a class="btn btn--sm btn--primary" href="#" data-placeholder="demo">Live Demo</a>
+                </div>
+              </div>
+            </li>
+
+            <li class="card project tilt reveal" style="--i: 1">
+              <div class="project__media">
+                <img
+                  src="./assets/images/project-2.jpg"
+                  alt="Code editor themed project preview"
+                  width="1024"
+                  height="640"
+                  loading="lazy"
+                />
+                <span class="project__tag">Tooling</span>
+              </div>
+              <div class="project__body">
+                <h3 class="project__title">Project Two — DSA Visualiser</h3>
+                <p class="project__desc">
+                  An interactive visualiser for sorting and searching algorithms, built to make
+                  complexity intuitive. Swap in your own write-up here.
+                </p>
+                <ul class="chips">
+                  <li class="chip">Java</li>
+                  <li class="chip">DSA</li>
+                  <li class="chip">JavaScript</li>
+                </ul>
+                <div class="project__actions">
+                  <a class="btn btn--sm" href="#" data-placeholder="github">GitHub</a>
+                  <a class="btn btn--sm btn--primary" href="#" data-placeholder="demo">Live Demo</a>
+                </div>
+              </div>
+            </li>
+
+            <li class="card project tilt reveal" style="--i: 2">
+              <div class="project__media">
+                <img
+                  src="./assets/images/project-3.jpg"
+                  alt="Network graph themed project preview"
+                  width="1024"
+                  height="640"
+                  loading="lazy"
+                />
+                <span class="project__tag">Python</span>
+              </div>
+              <div class="project__body">
+                <h3 class="project__title">Project Three — Automation Script</h3>
+                <p class="project__desc">
+                  A Python utility that automates a repetitive workflow and reports results in a
+                  clean summary. Add your real project here.
+                </p>
+                <ul class="chips">
+                  <li class="chip">Python</li>
+                  <li class="chip">Automation</li>
+                </ul>
+                <div class="project__actions">
+                  <a class="btn btn--sm" href="#" data-placeholder="github">GitHub</a>
+                  <a class="btn btn--sm btn--primary" href="#" data-placeholder="demo">Live Demo</a>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ EDUCATION ============ -->
+      <section class="section" id="education">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="eyebrow">Education</p>
+            <h2 class="section__title">Learning path</h2>
+          </div>
+
+          <ol class="timeline reveal">
+            <li class="tl-item">
+              <p class="tl-item__when">Present</p>
+              <h3 class="tl-item__title">B.Tech — Computer Science Engineering</h3>
+              <p class="tl-item__where">Your college name · Add your graduation year</p>
+            </li>
+            <li class="tl-item">
+              <p class="tl-item__when">Higher secondary</p>
+              <h3 class="tl-item__title">Class XII — Science</h3>
+              <p class="tl-item__where">Add your school name and year</p>
+            </li>
+            <li class="tl-item">
+              <p class="tl-item__when">Secondary</p>
+              <h3 class="tl-item__title">Class X</h3>
+              <p class="tl-item__where">Add your school name and year</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="contact__grid">
+            <div class="reveal">
+              <p class="eyebrow">Contact</p>
+              <h2 class="section__title">Let's build something</h2>
+              <p class="section__lead">
+                Open to internships, collaborations and frontend work. I usually reply within a day.
+              </p>
+
+              <div class="contact__links">
+                <a class="link-row" href="mailto:chandresh1765@gmail.com">
+                  <span>
+                    <span class="link-row__label">Email</span><br />
+                    <span class="link-row__value">chandresh1765@gmail.com</span>
+                  </span>
+                  <svg class="link-row__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                </a>
+
+                <a
+                  class="link-row"
+                  href="https://www.linkedin.com/in/chandresh-dubey-b04555333"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>
+                    <span class="link-row__label">LinkedIn</span><br />
+                    <span class="link-row__value">chandresh-dubey</span>
+                  </span>
+                  <svg class="link-row__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                </a>
+
+                <!-- TODO: add your GitHub URL -->
+                <a class="link-row" href="#" data-placeholder="github">
+                  <span>
+                    <span class="link-row__label">GitHub</span><br />
+                    <span class="link-row__value">Coming soon</span>
+                  </span>
+                  <svg class="link-row__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <form class="card form reveal" id="contactForm" novalidate style="--i: 1">
+              <div class="field">
+                <input id="name" name="name" type="text" placeholder=" " autocomplete="name" required />
+                <label for="name">Your name</label>
+                <span class="field__error" data-error-for="name"></span>
+              </div>
+
+              <div class="field">
+                <input id="email" name="email" type="email" placeholder=" " autocomplete="email" required />
+                <label for="email">Email address</label>
+                <span class="field__error" data-error-for="email"></span>
+              </div>
+
+              <div class="field">
+                <textarea id="message" name="message" placeholder=" " required></textarea>
+                <label for="message">Message</label>
+                <span class="field__error" data-error-for="message"></span>
+              </div>
+
+              <button class="btn btn--primary magnetic" type="submit" style="justify-content: center">
+                Send message
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>© <span id="year">2026</span> Chandresh Dubey — built from scratch.</p>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="toastText">Message sent</span>
+    </div>
+
+    <!-- Scripts (modular, deferred) -->
+    <script src="./js/loader.js" defer></script>
+    <script src="./js/background.js" defer></script>
+    <script src="./js/reveal.js" defer></script>
+    <script src="./js/cursor.js" defer></script>
+    <script src="./js/form.js" defer></script>
+    <script src="./js/main.js" defer></script>
+  </body>
+</html>
