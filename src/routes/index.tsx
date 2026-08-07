@@ -1,24 +1,45 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Chandresh Dubey — CSE Student & Frontend Developer" },
+      {
+        name: "description",
+        content:
+          "Portfolio of Chandresh Dubey, B.Tech Computer Science Engineering student building modern, responsive and interactive web applications.",
+      },
+      { property: "og:title", content: "Chandresh Dubey — CSE Student & Frontend Developer" },
+      {
+        property: "og:description",
+        content:
+          "B.Tech CSE student passionate about building modern, responsive and interactive web experiences.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+/**
+ * The portfolio itself is a standalone static site (HTML/CSS/vanilla JS)
+ * served from /portfolio/. This route simply forwards visitors there.
+ */
 function Index() {
+  useEffect(() => {
+    window.location.replace("/portfolio/index.html");
+  }, []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="flex min-h-screen items-center justify-center bg-background px-4">
+      <p className="text-sm text-muted-foreground">
+        Opening the portfolio…{" "}
+        <a className="underline" href="/portfolio/index.html">
+          Continue
+        </a>
+      </p>
+    </main>
   );
 }
