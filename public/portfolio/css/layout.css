@@ -61,63 +61,84 @@
   animation: drift-c 31s var(--ease) infinite alternate;
 }
 
-/* ---------- Moon ---------- */
+/* ---------- Moon (small waning crescent, subtle) ---------- */
 .moon {
   position: absolute;
-  top: clamp(4rem, 9vh, 7rem);
-  right: clamp(2rem, 8vw, 8rem);
-  width: clamp(90px, 11vw, 160px);
+  top: clamp(5rem, 11vh, 8rem);
+  right: clamp(2.5rem, 9vw, 9rem);
+  width: clamp(52px, 4.6vw, 76px);
   aspect-ratio: 1;
   border-radius: 50%;
+  /* soft maria patches over a cool ivory disc */
   background:
-    radial-gradient(circle at 32% 28%, #fdfdff 0%, #dfe6f5 42%, #a9b6cf 78%, #7b8aa6 100%);
+    radial-gradient(circle at 62% 38%, rgba(122, 136, 168, 0.22) 0 12%, transparent 13%),
+    radial-gradient(circle at 38% 66%, rgba(122, 136, 168, 0.18) 0 15%, transparent 16%),
+    radial-gradient(circle at 52% 22%, rgba(122, 136, 168, 0.14) 0 8%, transparent 9%),
+    radial-gradient(circle at 34% 30%, #fbfcff 0%, #e6ebf7 46%, #c2cbdd 74%, #9aa5bd 100%);
   box-shadow:
-    0 0 18px rgba(226, 236, 255, 0.55),
-    0 0 70px rgba(120, 160, 255, 0.32),
-    0 0 160px rgba(59, 130, 246, 0.22),
-    inset -12px -10px 26px rgba(20, 26, 44, 0.45);
-  opacity: 0.85;
+    0 0 10px rgba(228, 238, 255, 0.35),
+    0 0 44px rgba(150, 180, 255, 0.2),
+    0 0 110px rgba(59, 130, 246, 0.12);
+  opacity: 0.8;
   will-change: transform;
   transform: translate3d(var(--moon-x, 0px), var(--moon-y, 0px), 0);
-  transition: transform 600ms var(--ease);
-  animation: moon-glow 9s var(--ease) infinite alternate;
+  transition: transform 700ms var(--ease);
+  animation: moon-glow 11s var(--ease) infinite alternate;
 }
 
+/* Terminator — carves a crescent instead of a flat white ball */
+.moon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 118% 78%,
+    rgba(6, 8, 14, 0.92) 0 46%,
+    rgba(6, 8, 14, 0.5) 58%,
+    transparent 72%
+  );
+}
+
+/* Outer halo */
 .moon::after {
   content: "";
   position: absolute;
-  inset: -45%;
+  inset: -70%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(190, 215, 255, 0.16), transparent 62%);
+  background: radial-gradient(circle, rgba(196, 218, 255, 0.12), transparent 58%);
 }
 
 .moon__crater {
   position: absolute;
   border-radius: 50%;
-  background: rgba(110, 124, 150, 0.34);
-  box-shadow: inset 1px 1px 3px rgba(30, 36, 56, 0.35);
+  background: radial-gradient(circle at 34% 30%, rgba(112, 126, 154, 0.3), rgba(150, 162, 188, 0.1));
+  box-shadow:
+    inset 0.5px 0.5px 1.5px rgba(24, 30, 48, 0.35),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
 }
 
 .moon__crater--1 {
-  width: 22%;
-  height: 22%;
-  top: 28%;
-  left: 22%;
+  width: 17%;
+  height: 17%;
+  top: 30%;
+  left: 24%;
 }
 
 .moon__crater--2 {
-  width: 14%;
-  height: 14%;
-  top: 56%;
-  left: 52%;
+  width: 10%;
+  height: 10%;
+  top: 55%;
+  left: 44%;
 }
 
 .moon__crater--3 {
-  width: 10%;
-  height: 10%;
-  top: 22%;
-  left: 62%;
+  width: 7%;
+  height: 7%;
+  top: 24%;
+  left: 55%;
 }
+
 
 /* ---------- Shooting stars ---------- */
 .shooting-star {
