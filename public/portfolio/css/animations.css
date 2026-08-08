@@ -128,12 +128,12 @@ body.is-ready .hero-in {
 /* ---------- Moon + shooting stars ---------- */
 @keyframes moon-glow {
   from {
-    filter: brightness(0.96);
-    transform: translateY(0);
+    filter: brightness(0.95);
+    opacity: 0.8;
   }
   to {
-    filter: brightness(1.08);
-    transform: translateY(-10px);
+    filter: brightness(1.1);
+    opacity: 0.95;
   }
 }
 

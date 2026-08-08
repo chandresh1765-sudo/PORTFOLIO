@@ -78,6 +78,8 @@
     inset -12px -10px 26px rgba(20, 26, 44, 0.45);
   opacity: 0.85;
   will-change: transform;
+  transform: translate3d(var(--moon-x, 0px), var(--moon-y, 0px), 0);
+  transition: transform 600ms var(--ease);
   animation: moon-glow 9s var(--ease) infinite alternate;
 }
 
