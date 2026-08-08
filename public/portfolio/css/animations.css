@@ -124,3 +124,33 @@ body.is-ready .hero-in {
     display: none;
   }
 }
+
+/* ---------- Moon + shooting stars ---------- */
+@keyframes moon-glow {
+  from {
+    filter: brightness(0.95);
+    opacity: 0.8;
+  }
+  to {
+    filter: brightness(1.1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(18deg);
+  }
+  4% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+    transform: translate3d(-60vw, 42vh, 0) rotate(18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-60vw, 42vh, 0) rotate(18deg);
+  }
+}
