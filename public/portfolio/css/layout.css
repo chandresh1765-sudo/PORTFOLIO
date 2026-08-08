@@ -754,4 +754,11 @@
   .scroll-hint {
     display: none;
   }
+
+  .moon {
+    width: 70px;
+    top: 5.5rem;
+    right: 1.2rem;
+    opacity: 0.65;
+  }
 }
