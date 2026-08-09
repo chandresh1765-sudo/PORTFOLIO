@@ -199,6 +199,29 @@
     pointer.active = false;
   });
 
+  /* ---------- Moon drifts with page scroll ---------- */
+  if (moon) {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const max = Math.max(
+          1,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+        const p = Math.min(1, window.scrollY / max);
+        moon.style.setProperty("--moon-sy", (p * 62).toFixed(2) + "vh");
+        moon.style.setProperty("--moon-sx", (p * -14).toFixed(2) + "vw");
+        moon.style.setProperty("--moon-scale", (1 - p * 0.25).toFixed(3));
+        moon.style.opacity = (0.8 - p * 0.35).toFixed(3);
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   resize();
   start();
 
